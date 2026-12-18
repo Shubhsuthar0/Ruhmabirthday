@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7e9ef" />
+  <meta property="og:title" content="For Rukh · A Birthday Surprise" />
+  <meta property="og:description" content="Sealed until 12:00 AM in Azerbaijan · December 19, 2026" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c95d82'%3E%3Cpath d='M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6.5 5c2.1 0 3.7 1.1 5.5 3.1C13.8 6.1 15.4 5 17.5 5c4 0 6 4 4 7.5C19 16.5 12 21 12 21z'/%3E%3C/svg%3E" />
+  <title>For Rukh · A Birthday Surprise</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================================
+       1. DESIGN TOKENS — BLUSH-PINK NEUMORPHISM
+       ====================================================================== */
+    :root {
+      --bg: #f7e9ef;
+      --light: #ffffff;
+      --shadow: #dec2ce;
+      --inset: #f3e1e9;
+      --ink: #422a35;
+      --muted: #634553;
+      --accent: #c95d82;
+      --accent-deep: #a83e63;
+      --rose-gold: #b96b86;
+      --btn-grad-a: #d87296;
+      --btn-grad-b: #c2557b;
+      --paper: #fff9fb;
+      --env-pearl-a: #fffdfd;
+      --env-pearl-b: #faf4f6;
+      --env-lining: #edd6e0;
+
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-script: 'Dancing Script', Georgia, 'Brush Script MT', cursive;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    /* ======================================================================
+       2. RESET & BASE (NO OVERFLOW-X: HIDDEN ON HTML/BODY)
+       ====================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      background-color: var(--bg);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: clip;
+      min-height: 100vh;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button,
+    textarea,
+    input {
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    button {
+      min-height: 44px;
+    }
+
+    /* Neumorphic surface utilities */
+    .neu-raised {
+      background: var(--bg);
+      box-shadow: 9px 9px 20px var(--shadow), -9px -9px 20px var(--light);
+    }
+
+    .neu-soft {
+      background: var(--bg);
+      box-shadow: 6px 6px 14px var(--shadow), -6px -6px 14px var(--light);
+    }
+
+    .neu-inset {
+      background: var(--inset);
+      box-shadow: inset 4px 4px 8px var(--shadow), inset -4px -4px 8px var(--light);
+    }
+
+    .neu-btn {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--bg);
+      box-shadow: 5px 5px 12px var(--shadow), -5px -5px 12px var(--light);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+    }
+
+    .neu-btn:hover {
+      color: var(--accent-deep);
+      transform: translateY(-1px);
+      box-shadow: 6px 6px 14px var(--shadow), -6px -6px 14px var(--light);
+    }
+
+    .neu-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: inset 3px 3px 7px var(--shadow), inset -3px -3px 7px var(--light);
+    }
+
+    .neu-btn:focus-visible {
+      box-shadow: 0 0 0 3px rgba(201, 93, 130, 0.35), 5px 5px 12px var(--shadow), -5px -5px 12px var(--light);
+    }
+
+    /* ======================================================================
+       3. AMBIENT PARALLAX ORBS & BOKEH PEARLS
+       ====================================================================== */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--bg);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: min(52vw, 460px);
+      height: min(52vw, 460px);
+      top: -115px;
+      left: -105px;
+      box-shadow: 22px 22px 50px var(--shadow), -22px -22px 50px var(--light);
+      opacity: 0.72;
+    }
+
+    .orb-2 {
+      width: min(42vw, 370px);
+      height: min(42vw, 370px);
+      right: -95px;
+      top: 18vh;
+      box-shadow: 18px 18px 44px var(--shadow), -18px -18px 44px var(--light);
+      opacity: 0.62;
+    }
+
+    .orb-3 {
+      width: min(36vw, 310px);
+      height: min(36vw, 310px);
+      left: 5vw;
+      bottom: -95px;
+      box-shadow: 16px 16px 38px var(--shadow), -16px -16px 38px var(--light);
+      opacity: 0.56;
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(201, 93, 130, 0.12) 60%, transparent 100%);
+      animation: driftBokeh 14s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .bokeh-1 { width: 120px; height: 120px; top: 14%; left: 12%; animation-duration: 16s; }
+    .bokeh-2 { width: 84px; height: 84px; top: 68%; left: 78%; animation-duration: 13s; animation-delay: -3s; }
+    .bokeh-3 { width: 64px; height: 64px; top: 38%; right: 14%; animation-duration: 19s; animation-delay: -7s; }
+    .bokeh-4 { width: 96px; height: 96px; bottom: 14%; left: 22%; animation-duration: 17s; animation-delay: -5s; }
+
+    @keyframes driftBokeh {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
+      50% { transform: translate3d(14px, -22px, 0) scale(1.08); opacity: 0.72; }
+    }
+
+    /* ======================================================================
+       4. FIXED NEUMORPHIC HEADER
+       ====================================================================== */
+    .site-header {
+      position: fixed;
+      top: calc(10px + var(--safe-top));
+      left: 0;
+      right: 0;
+      z-index: 120;
+      display: flex;
+      justify-content: center;
+      padding-left: calc(12px + var(--safe-left));
+      padding-right: calc(12px + var(--safe-right));
+      pointer-events: none;
+    }
+
+    .header-pill {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      min-height: 52px;
+      padding: 4px 6px 4px 14px;
+      border-radius: 9999px;
+      background: rgba(247, 233, 239, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 6px 6px 16px rgba(222, 194, 206, 0.85), -6px -6px 16px rgba(255, 255, 255, 0.94);
+    }
+
+    .brand-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .brand-heart {
+      color: var(--accent);
+      font-size: 13px;
+    }
+
+    .progress-group {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 44px;
+      max-width: 220px;
+    }
+
+    body.is-unlocked .progress-group {
+      display: flex;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: var(--inset);
+      box-shadow: inset 2px 2px 4px var(--shadow), inset -2px -2px 4px var(--light);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, var(--rose-gold), var(--accent));
+    }
+
+    .progress-pct {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 30px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .sealed-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 15px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-deep);
+      background: var(--inset);
+      box-shadow: inset 3px 3px 6px var(--shadow), inset -3px -3px 6px var(--light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    body.is-unlocked .sealed-badge {
+      display: none;
+    }
+
+    .header-action-btn {
+      display: none;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    body.is-unlocked .header-action-btn {
+      display: inline-flex;
+    }
+
+    /* ======================================================================
+       5. SCROLL RUNWAY & CAMERA STAGE
+       ====================================================================== */
+    .scroll-runway {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      z-index: 2;
+    }
+
+    body.is-unlocked .scroll-runway {
+      height: 380vh;
+    }
+
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: calc(78px + var(--safe-top));
+      padding-bottom: calc(28px + var(--safe-bottom));
+      padding-left: calc(16px + var(--safe-left));
+      padding-right: calc(16px + var(--safe-right));
+    }
+
+    body.is-unlocked .camera-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    body.is-unlocked .camera-stage.is-pinned {
+      position: fixed;
+      inset: 0;
+    }
+
+    body.is-unlocked .camera-stage.is-bottom {
+      position: absolute;
+      top: auto;
+      bottom: 0;
+      left: 0;
+    }
+
+    .hero-copy {
+      text-align: center;
+      margin-bottom: clamp(16px, 3vh, 26px);
+      max-width: 560px;
+      will-change: transform, opacity;
+      z-index: 15;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 6vw, 3rem);
+      font-weight: 600;
+      line-height: 1.14;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.84rem, 2.2vw, 0.96rem);
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hero-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* ======================================================================
+       6. 3D PEARL-WHITE ENVELOPE
+       ====================================================================== */
+    .scene-anchor {
+      position: relative;
+      width: min(88vw, 440px);
+      aspect-ratio: 440 / 286;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .envelope-rig {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      perspective: 1200px;
+      will-change: transform, opacity;
+      border-radius: 16px;
+      outline: none;
+      touch-action: manipulation;
+    }
+
+    .envelope-rig.is-wiggling {
+      animation: gentleLockWiggle 0.52s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes gentleLockWiggle {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      18% { transform: translate3d(-7px, 0, 0) rotate(-1.6deg); }
+      38% { transform: translate3d(7px, 0, 0) rotate(1.6deg); }
+      58% { transform: translate3d(-5px, 0, 0) rotate(-1deg); }
+      78% { transform: translate3d(4px, 0, 0) rotate(0.7deg); }
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 16px;
+      background: linear-gradient(160deg, var(--env-lining) 0%, #f5e4ec 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        16px 22px 42px rgba(196, 152, 173, 0.58),
+        -10px -10px 26px rgba(255, 255, 255, 0.96);
+    }
+
+    /* Clipped mask strictly prevents ANY part of the letter from peeking out when closed */
+    .letter-slot-mask {
+      position: absolute;
+      left: 4%;
+      right: 4%;
+      bottom: 2%;
+      top: -150vh;
+      overflow: hidden;
+      z-index: 3;
+      pointer-events: none;
+      border-radius: 14px 14px 10px 10px;
+    }
+
+    .letter-slot-card {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: 245px;
+      background: linear-gradient(180deg, #fffdfd 0%, var(--paper) 100%);
+      border: 1px solid rgba(201, 93, 130, 0.24);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 10px 26px rgba(185, 107, 134, 0.22), inset 0 0 0 4px rgba(247, 233, 239, 0.5);
+      transform: translateY(120%);
+      transform-origin: center bottom;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      will-change: transform, opacity;
+      overflow: hidden;
+    }
+
+    .slot-preview-eyebrow {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--rose-gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slot-preview-salutation {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .slot-preview-lines {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    /* Front envelope pocket flaps */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, var(--env-pearl-a) 0%, #f6ebef 100%);
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+      filter: drop-shadow(1px 0 1px rgba(190, 148, 168, 0.24));
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(235deg, var(--env-pearl-a) 0%, var(--env-pearl-b) 100%);
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+      filter: drop-shadow(-1px 0 1px rgba(190, 148, 168, 0.24));
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--env-pearl-a) 0%, #fff9fb 48%, var(--env-pearl-b) 100%);
+      clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+      filter: drop-shadow(0 -1px 2px rgba(190, 148, 168, 0.2));
+    }
+
+    .envelope-border-highlight {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      pointer-events: none;
+    }
+
+    /* Engraved Front Address */
+    .envelope-address {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(14px, 3.8vw, 26px);
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 16px;
+    }
+
+    .address-to {
+      font-family: var(--font-serif);
+      font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .address-sub {
+      font-size: clamp(0.68rem, 1.8vw, 0.76rem);
+      font-weight: 500;
+      color: var(--rose-gold);
+      letter-spacing: 0.04em;
+      margin-top: 3px;
+    }
+
+    /* 3D Rotating Top Flap */
+    .envelope-flap-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .envelope-flap {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #ffffff 0%, #fcf4f7 76%, #f3e2e9 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      border-radius: 16px 16px 0 0;
+      filter: drop-shadow(0 8px 14px rgba(196, 152, 173, 0.38));
+      backface-visibility: visible;
+    }
+
+    /* Glossy Rose-Pink Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      width: clamp(52px, 12.5vw, 62px);
+      height: clamp(52px, 12.5vw, 62px);
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 26%, #e78cae 0%, var(--accent) 56%, var(--accent-deep) 100%);
+      box-shadow:
+        0 8px 18px rgba(168, 62, 99, 0.36),
+        inset 0 2px 4px rgba(255, 226, 238, 0.6),
+        inset 0 -3px 6px rgba(115, 32, 62, 0.36);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .wax-seal-ring {
+      width: 78%;
+      height: 78%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 232, 241, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: clamp(1.15rem, 3vw, 1.4rem);
+      font-weight: 700;
+      color: #fff6fa;
+      text-shadow: 0 1px 2px rgba(115, 32, 62, 0.48);
+    }
+
+    /* Padlock Badge on Seal (hidden when unlocked) */
+    .seal-lock-badge {
+      position: absolute;
+      right: -3px;
+      bottom: -3px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff6fa 0%, #f1dbe5 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(115, 32, 62, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-deep);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    body.is-unlocked .seal-lock-badge {
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+    }
+
+    /* ======================================================================
+       7. COUNTDOWN CARD + EARLY-OPEN PASSWORD GATE
+       ====================================================================== */
+    .countdown-card {
+      width: min(92vw, 440px);
+      margin-top: clamp(22px, 3.6vh, 30px);
+      padding: clamp(18px, 4vw, 24px) clamp(16px, 3.8vw, 22px);
+      border-radius: 24px;
+      text-align: center;
+    }
+
+    body.is-unlocked .countdown-card {
+      display: none;
+    }
+
+    .countdown-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(201, 93, 130, 0.5);
+      animation: pulseRose 1.8s ease-out infinite;
+    }
+
+    @keyframes pulseRose {
+      0% { box-shadow: 0 0 0 0 rgba(201, 93, 130, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(201, 93, 130, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(201, 93, 130, 0); }
+    }
+
+    .countdown-grid {
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      gap: clamp(8px, 2.4vw, 12px);
+      margin-bottom: 14px;
+    }
+
+    .time-tile {
+      flex: 1;
+      min-width: 0;
+      max-width: 96px;
+      padding: clamp(10px, 2.8vw, 14px) 6px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .time-tile.is-hidden {
+      display: none;
+    }
+
+    .time-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 6vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .baku-clock-line {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Early-Open Password Section inside Countdown Card */
+    .early-divider {
+      height: 1px;
+      margin: 18px 0 16px;
+      background: linear-gradient(90deg, transparent, rgba(201, 93, 130, 0.34), transparent);
+    }
+
+    .early-heading {
+      font-family: var(--font-serif);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .early-note {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-deep);
+      margin-bottom: 14px;
+      line-height: 1.45;
+    }
+
+    .early-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .early-input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .early-input-group.is-shaking {
+      animation: inputShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    @keyframes inputShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .early-input {
+      width: 100%;
+      min-height: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+      padding: 0 52px 0 16px;
+      font-size: 16px;
+      color: var(--ink);
+      background: var(--inset);
+      box-shadow: inset 4px 4px 8px var(--shadow), inset -4px -4px 8px var(--light);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .early-input::placeholder {
+      color: rgba(99, 69, 83, 0.65);
+      font-size: 14.5px;
+    }
+
+    .early-input:focus {
+      border-color: rgba(201, 93, 130, 0.52);
+      box-shadow: inset 4px 4px 8px var(--shadow), inset -4px -4px 8px var(--light), 0 0 0 3px rgba(201, 93, 130, 0.15);
+    }
+
+    .eye-toggle-btn {
+      position: absolute;
+      right: 4px;
+      width: 44px;
+      height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .eye-toggle-btn:hover,
+    .eye-toggle-btn:active {
+      color: var(--accent-deep);
+      background: rgba(201, 93, 130, 0.08);
+    }
+
+    .early-error {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      line-height: 1.45;
+      padding: 0 4px;
+    }
+
+    .early-error.visible {
+      display: block;
+    }
+
+    .primary-rose-btn {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      padding: 0 20px;
+      border-radius: 9999px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--btn-grad-a) 0%, var(--btn-grad-b) 100%);
+      box-shadow: 5px 6px 14px rgba(194, 85, 123, 0.36), -3px -3px 8px rgba(255, 255, 255, 0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .primary-rose-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 6px 8px 18px rgba(194, 85, 123, 0.44), -3px -3px 10px rgba(255, 255, 255, 0.92);
+    }
+
+    .primary-rose-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.985);
+      box-shadow: inset 3px 3px 7px rgba(128, 36, 68, 0.38), inset -2px -2px 5px rgba(255, 198, 218, 0.45);
+    }
+
+    .primary-rose-btn:disabled {
+      opacity: 0.62;
+      cursor: not-allowed;
+    }
+
+    /* Unlocked "Tap to Open ♡" Pill Cue */
+    .tap-open-cue {
+      display: none;
+      margin-top: clamp(20px, 4vh, 32px);
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 9999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: auto;
+      will-change: opacity, transform;
+    }
+
+    body.is-unlocked .tap-open-cue {
+      display: inline-flex;
+    }
+
+    /* ======================================================================
+       8. FULL-FOCUS LETTER READER OVERLAY (PHASE 4, UNLOCKED ONLY)
+       ====================================================================== */
+    .letter-reader-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: calc(74px + var(--safe-top));
+      padding-bottom: calc(18px + var(--safe-bottom));
+      padding-left: calc(12px + var(--safe-left));
+      padding-right: calc(12px + var(--safe-right));
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      will-change: opacity;
+    }
+
+    .letter-reader-overlay.is-interactive {
+      pointer-events: auto;
+    }
+
+    .letter-card {
+      width: min(92vw, 520px);
+      max-height: min(80vh, 620px);
+      max-height: min(80dvh, 620px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      background: linear-gradient(180deg, #fffdfd 0%, var(--paper) 100%);
+      border: 1px solid rgba(201, 93, 130, 0.24);
+      border-radius: 22px;
+      padding: clamp(20px, 4vw, 32px);
+      box-shadow:
+        16px 22px 46px rgba(185, 135, 158, 0.34),
+        -10px -10px 26px rgba(255, 255, 255, 0.96),
+        inset 0 0 0 4px rgba(247, 233, 239, 0.55);
+      pointer-events: auto;
+      transform: translateY(28px) scale(0.95);
+      will-change: transform;
+    }
+
+    .letter-card::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .letter-card::-webkit-scrollbar-thumb {
+      background: rgba(201, 93, 130, 0.35);
+      border-radius: 9999px;
+    }
+
+    .letter-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(201, 93, 130, 0.16);
+    }
+
+    .letter-eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--rose-gold);
+      text-transform: uppercase;
+    }
+
+    .mini-heart-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff6fa;
+      background: radial-gradient(circle at 30% 30%, #e484a5 0%, var(--accent) 68%, var(--accent-deep) 100%);
+      box-shadow: 0 3px 8px rgba(168, 62, 99, 0.28);
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 4vw, 1.85rem);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .letter-body p {
+      font-size: clamp(0.92rem, 2.2vw, 0.97rem);
+      line-height: 1.78;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .letter-footer {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .letter-closing {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .letter-signature {
+      font-family: var(--font-script);
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    /* In-Letter Wish Section */
+    .wish-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 24px 0 18px;
+    }
+
+    .wish-divider::before,
+    .wish-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201, 93, 130, 0.36), transparent);
+    }
+
+    .wish-divider-icon {
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wish-section {
+      padding: 18px 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #fdf3f7, #f6e6ed);
+      box-shadow: 5px 5px 12px rgba(222, 194, 206, 0.65), -5px -5px 12px rgba(255, 255, 255, 0.95);
+    }
+
+    .wish-heading {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .wish-prompt {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .wish-input-wrap {
+      position: relative;
+      margin-bottom: 10px;
+    }
+
+    .wish-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 14px;
+      padding: 12px 14px 26px;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--inset);
+      box-shadow: inset 4px 4px 8px var(--shadow), inset -4px -4px 8px var(--light);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wish-textarea::placeholder {
+      color: rgba(99, 69, 83, 0.66);
+      font-size: 14.5px;
+    }
+
+    .wish-textarea:focus {
+      border-color: rgba(201, 93, 130, 0.5);
+      box-shadow: inset 4px 4px 8px var(--shadow), inset -4px -4px 8px var(--light), 0 0 0 3px rgba(201, 93, 130, 0.14);
+    }
+
+    .wish-counter {
+      position: absolute;
+      right: 12px;
+      bottom: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wish-counter.visible {
+      opacity: 0.9;
+    }
+
+    .wish-error {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .wish-error.visible {
+      display: block;
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.42);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spinAnim 0.7s linear infinite;
+    }
+
+    @keyframes spinAnim {
+      to { transform: rotate(360deg); }
+    }
+
+    .wish-confirm {
+      display: none;
+      text-align: center;
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: #fffbfc;
+      border: 1px solid rgba(201, 93, 130, 0.22);
+      box-shadow: inset 3px 3px 7px rgba(222, 194, 206, 0.35), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+    }
+
+    .wish-confirm.visible {
+      display: block;
+    }
+
+    .wish-confirm-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .wish-confirm-quote {
+      font-size: 13.5px;
+      font-style: italic;
+      line-height: 1.55;
+      color: var(--muted);
+      background: var(--inset);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+
+    .wish-reset-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border: none;
+      background: transparent;
+      color: var(--accent-deep);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 9999px;
+      transition: background 0.18s ease;
+    }
+
+    .wish-reset-btn:hover,
+    .wish-reset-btn:active {
+      background: rgba(201, 93, 130, 0.1);
+    }
+
+    .card-nav-row {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(201, 93, 130, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-nav-pill {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .card-nav-pill.primary {
+      color: var(--accent-deep);
+    }
+
+    /* ======================================================================
+       9. KEEPSAKE SECTION & FOOTER
+       ====================================================================== */
+    .keepsake-section {
+      display: none;
+      position: relative;
+      z-index: 3;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-top: 84px;
+      padding-bottom: 32px;
+      padding-left: calc(18px + var(--safe-left));
+      padding-right: calc(18px + var(--safe-right));
+    }
+
+    body.is-unlocked .keepsake-section {
+      display: block;
+    }
+
+    .keepsake-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .keepsake-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose-gold);
+      margin-bottom: 8px;
+    }
+
+    .keepsake-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 4.5vw, 2.4rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.22;
+    }
+
+    .keepsake-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 42px;
+    }
+
+    .keepsake-card {
+      padding: 28px 22px;
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .keepsake-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .keepsake-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .keepsake-card p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .keepsake-cta-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .keepsake-celebrate-btn {
+      min-height: 50px;
+      padding: 0 28px;
+      border-radius: 9999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .keepsake-back-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: none;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose-gold);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 3;
+      max-width: 960px;
+      margin: 0 auto;
+      padding-top: 22px;
+      padding-bottom: calc(28px + var(--safe-bottom));
+      padding-left: calc(18px + var(--safe-left));
+      padding-right: calc(18px + var(--safe-right));
+      border-top: 1px solid rgba(222, 194, 206, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .footer-pill-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: none;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+
+    .footer-pill-btn:hover,
+    .footer-pill-btn:active {
+      color: var(--accent-deep);
+      background: rgba(201, 93, 130, 0.1);
+    }
+
+    .footer-count-badge {
+      display: none;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .footer-count-badge.visible {
+      display: inline-flex;
+    }
+
+    /* ======================================================================
+       10. DISCREET "SHUBH'S WISH BOX" (MODAL / MOBILE BOTTOM SHEET)
+       ====================================================================== */
+    .inbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 220;
+      background: rgba(66, 42, 53, 0.32);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .inbox-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .inbox-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      max-height: 86dvh;
+      border-radius: 26px;
+      padding: 22px 20px calc(20px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .inbox-overlay.open .inbox-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .sheet-handle {
+      display: none;
+      width: 40px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--shadow);
+      margin: -6px auto 14px;
+      flex-shrink: 0;
+    }
+
+    .inbox-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .inbox-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .inbox-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .status-pill,
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 9999px;
+    }
+
+    .status-pill {
+      color: var(--muted);
+    }
+
+    .count-pill {
+      color: var(--accent-deep);
+      font-weight: 700;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .status-dot.cloud {
+      background: #43a072;
+      box-shadow: 0 0 0 3px rgba(67, 160, 114, 0.2);
+    }
+
+    .icon-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .inbox-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .copy-invite-btn {
+      flex: 1;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .inbox-list {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 130px;
+      padding: 2px 2px 6px 0;
+    }
+
+    .inbox-empty {
+      margin: auto 0;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .wish-item {
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #fffbfc;
+      border: 1px solid rgba(201, 93, 130, 0.16);
+      box-shadow: 4px 4px 10px rgba(222, 194, 206, 0.52), -4px -4px 10px rgba(255, 255, 255, 0.92);
+    }
+
+    .wish-item-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 10px;
+    }
+
+    .wish-item-times {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .wish-item-btns {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-pill-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 9999px;
+      color: var(--muted);
+      background: var(--inset);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .mini-pill-btn:hover,
+    .mini-pill-btn:active {
+      color: var(--ink);
+      background: #eed6e1;
+    }
+
+    .mini-pill-btn.danger {
+      color: var(--accent-deep);
+    }
+
+    .mini-pill-btn.danger-confirm {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* ======================================================================
+       11. PARTICLE CANVAS & TOAST
+       ====================================================================== */
+    .particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 260;
+    }
+
+    .neu-toast {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translate(-50%, 100px);
+      z-index: 270;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+      max-width: calc(100vw - 24px);
+    }
+
+    .neu-toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    .toast-body {
+      padding: 13px 20px;
+      border-radius: 9999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      background: rgba(255, 252, 253, 0.97);
+      box-shadow: 8px 8px 20px rgba(207, 174, 192, 0.72), -6px -6px 16px rgba(255, 255, 255, 0.96);
+    }
+
+    /* ======================================================================
+       12. RESPONSIVE & REDUCED MOTION
+       ====================================================================== */
+    @media (max-width: 768px) {
+      body.is-unlocked .scroll-runway {
+        height: 290vh;
+      }
+
+      .letter-card {
+        width: min(94vw, 500px);
+        max-height: calc(100vh - 116px - var(--safe-top) - var(--safe-bottom));
+        max-height: calc(100dvh - 116px - var(--safe-top) - var(--safe-bottom));
+        padding: 20px 18px;
+      }
+
+      .keepsake-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .site-footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .inbox-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+
+      .inbox-modal {
+        max-width: 100%;
+        max-height: 88vh;
+        max-height: 88dvh;
+        border-radius: 28px 28px 0 0;
+        padding: 16px 18px calc(18px + var(--safe-bottom));
+        transform: translateY(100%);
+      }
+
+      .inbox-overlay.open .inbox-modal {
+        transform: translateY(0);
+      }
+
+      .sheet-handle {
+        display: block;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .header-pill {
+        gap: 6px;
+        padding: 4px 4px 4px 12px;
+      }
+
+      .brand-label {
+        font-size: 11.5px;
+      }
+
+      .progress-pct {
+        display: none;
+      }
+
+      .header-action-btn,
+      .sealed-badge {
+        padding: 0 12px;
+        font-size: 11.5px;
+      }
+
+      .card-nav-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Blush Neumorphic Parallax Orbs & Bokeh -->
+  <div class="ambient-layer" aria-hidden="true">
+    <div class="ambient-orb orb-1" id="orb1"></div>
+    <div class="ambient-orb orb-2" id="orb2"></div>
+    <div class="ambient-orb orb-3" id="orb3"></div>
+    <div class="bokeh bokeh-1"></div>
+    <div class="bokeh bokeh-2"></div>
+    <div class="bokeh bokeh-3"></div>
+    <div class="bokeh bokeh-4"></div>
+  </div>
+
+  <!-- Fixed Header -->
+  <header class="site-header">
+    <div class="header-pill">
+      <div class="brand-label">
+        <span>For Rukh</span>
+        <span class="brand-heart" aria-hidden="true">♡</span>
+        <span>Dec 19</span>
+      </div>
+
+      <div class="sealed-badge" id="sealedBadge" aria-label="Letter is sealed until midnight in Azerbaijan">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Sealed</span>
+      </div>
+
+      <div class="progress-group" aria-label="Letter opening progress">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <button type="button" class="header-action-btn neu-btn" id="toggleLetterBtn">Open</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Scroll Runway & Camera Stage -->
+    <section class="scroll-runway" id="scrollRunway" aria-label="Birthday surprise envelope for Rukh">
+      <div class="camera-stage" id="cameraStage">
+        <div class="hero-copy" id="heroCopy">
+          <h1 class="hero-title" id="heroTitle">Sealed for Rukh</h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            <span>Opening at 12:00 AM in Azerbaijan</span>
+            <span class="hero-dot" aria-hidden="true"></span>
+            <span>December 19</span>
+          </p>
+        </div>
+
+        <div class="scene-anchor">
+          <div class="envelope-rig" id="envelopeRig" role="button" tabindex="0" aria-label="Birthday envelope for Rukh">
+            <div class="envelope-back"></div>
+
+            <!-- Zero-Peek Clipped Slot (Letter is injected via JS ONLY when unlocked) -->
+            <div class="letter-slot-mask" id="letterSlotMask"></div>
+
+            <!-- Front Envelope Pocket -->
+            <div class="envelope-pocket">
+              <div class="pocket-left"></div>
+              <div class="pocket-right"></div>
+              <div class="pocket-bottom"></div>
+            </div>
+            <div class="envelope-border-highlight"></div>
+
+            <!-- Engraved Front Label -->
+            <div class="envelope-address">
+              <div class="address-to">To: Ruhma (Rukh)</div>
+              <div class="address-sub">Sent across the miles to Azerbaijan</div>
+            </div>
+
+            <!-- 3D Top Flap -->
+            <div class="envelope-flap-wrap" id="flapWrap">
+              <div class="envelope-flap"></div>
+            </div>
+
+            <!-- Embossed Rose-Pink Wax Seal with Padlock Badge -->
+            <div class="wax-seal" id="waxSeal" aria-hidden="true">
+              <div class="wax-seal-ring">R</div>
+              <div class="seal-lock-badge" aria-hidden="true">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Card + Early-Open Password Gate (Shown while LOCKED) -->
+        <section class="countdown-card neu-raised" id="countdownCard" aria-label="Countdown to midnight in Azerbaijan">
+          <div class="countdown-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>OPENS AT 12:00 AM AZERBAIJAN TIME</span>
+          </div>
+
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="time-tile neu-inset is-hidden" id="daysTile">
+              <span class="time-value" id="cdDays">00</span>
+              <span class="time-label">Days</span>
+            </div>
+            <div class="time-tile neu-inset">
+              <span class="time-value" id="cdHours">00</span>
+              <span class="time-label">Hours</span>
+            </div>
+            <div class="time-tile neu-inset">
+              <span class="time-value" id="cdMinutes">00</span>
+              <span class="time-label">Minutes</span>
+            </div>
+            <div class="time-tile neu-inset">
+              <span class="time-value" id="cdSeconds">00</span>
+              <span class="time-label">Seconds</span>
+            </div>
+          </div>
+
+          <div class="baku-clock-line neu-soft">
+            <span>Baku, Azerbaijan:</span>
+            <strong id="bakuClockText">--:--:--</strong>
+          </div>
+
+          <!-- Early-Open Password Gate -->
+          <div class="early-divider" aria-hidden="true"></div>
+          <h2 class="early-heading">Want to try opening early?</h2>
+          <p class="early-note">Ask Shubh about the password! I DONT KNOW!</p>
+
+          <form class="early-form" id="earlyOpenForm" novalidate>
+            <div class="early-input-group" id="earlyInputGroup">
+              <input
+                type="password"
+                id="earlyPasswordInput"
+                class="early-input"
+                placeholder="Enter secret password..."
+                autocomplete="off"
+                aria-label="Secret password to try opening early"
+              />
+              <button
+                type="button"
+                class="eye-toggle-btn"
+                id="eyeToggleBtn"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                <svg id="eyeOpenIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eyeOffIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+
+            <p class="early-error" id="earlyError" role="alert"></p>
+
+            <button type="submit" class="primary-rose-btn" id="earlySubmitBtn">
+              <span id="earlySubmitLabel">Try Opening Early ♡</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Clean One-Tap Open Pill Cue (Shown when UNLOCKED) -->
+        <button type="button" class="tap-open-cue neu-btn" id="tapOpenCue">
+          <span>Tap to Open ♡</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Full-Focus Letter Reader Overlay (Injected ONLY when unlocked) -->
+    <div class="letter-reader-overlay" id="letterReaderOverlay" aria-hidden="true"></div>
+
+    <!-- Keepsake Section (Visible when unlocked) -->
+    <section class="keepsake-section" id="keepsakeSection" aria-labelledby="keepsakeHeading">
+      <div class="keepsake-header">
+        <p class="keepsake-eyebrow">A Little Keepsake</p>
+        <h2 class="keepsake-title" id="keepsakeHeading">Across the Miles, Straight to Azerbaijan</h2>
+      </div>
+
+      <div class="keepsake-grid">
+        <article class="keepsake-card neu-raised">
+          <div class="keepsake-icon neu-inset" aria-hidden="true">♡</div>
+          <h3>Distance</h3>
+          <p>Miles apart on the map, closer than anyone else in spirit.</p>
+        </article>
+
+        <article class="keepsake-card neu-raised">
+          <div class="keepsake-icon neu-inset" aria-hidden="true">♥</div>
+          <h3>Always Here</h3>
+          <p>My safest place, my comfort, and the person I never want to do life without.</p>
+        </article>
+
+        <article class="keepsake-card neu-raised">
+          <div class="keepsake-icon neu-inset" aria-hidden="true">·</div>
+          <h3>December 19</h3>
+          <p>Celebrating my favorite baddie's day, from Shubh.</p>
+        </article>
+      </div>
+
+      <div class="keepsake-cta-wrap">
+        <button type="button" class="keepsake-celebrate-btn neu-btn" id="celebrateBtn">
+          <span>Make a Birthday Wish ♡</span>
+        </button>
+        <button type="button" class="keepsake-back-btn" id="backToLetterBtn">
+          Open the letter again ↑
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Footer -->
+  <footer class="site-footer">
+    <span>Made with love across the miles · December 19</span>
+    <button type="button" class="footer-pill-btn" id="openInboxBtn">
+      <span>Shubh's Wish Box ♡</span>
+      <span class="footer-count-badge" id="footerCountBadge">0</span>
+    </button>
+  </footer>
+
+  <!-- Discreet "Shubh's Wish Box" (NO Preview Unlocked Mode) -->
+  <div class="inbox-overlay" id="inboxOverlay" role="dialog" aria-modal="true" aria-labelledby="inboxTitle">
+    <div class="inbox-modal neu-raised">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div class="inbox-header">
+        <div>
+          <h3 class="inbox-title" id="inboxTitle">Shubh's Wish Box ♡</h3>
+          <div class="inbox-badges">
+            <span class="status-pill neu-inset">
+              <span class="status-dot" id="syncDot"></span>
+              <span id="syncText">Saved Locally</span>
+            </span>
+            <span class="count-pill neu-inset" id="wishCountPill">0 wishes</span>
+          </div>
+        </div>
+        <button type="button" class="icon-circle-btn neu-btn" id="closeInboxBtn" title="Close" aria-label="Close wish box">×</button>
+      </div>
+
+      <div class="inbox-actions-row">
+        <button type="button" class="copy-invite-btn neu-btn" id="copyInviteBtn">Copy Invite Link for Rukh</button>
+        <button type="button" class="icon-circle-btn neu-btn" id="refreshInboxBtn" title="Refresh wishes" aria-label="Refresh wishes">↻</button>
+      </div>
+
+      <div class="inbox-list" id="inboxList">
+        <div class="inbox-empty">No wishes yet — waiting for Rukh's birthday wish ♡</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hearts, Rose Petals & Bokeh Pearls Canvas -->
+  <canvas class="particle-canvas" id="particleCanvas" aria-hidden="true"></canvas>
+
+  <!-- Soft Neumorphic Toast -->
+  <div class="neu-toast" id="neuToast" role="status" aria-live="polite">
+    <div class="toast-body" id="toastBody">Sealed until 12:00 AM AZT · December 19</div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import { getAuth, signInAnonymously, signInWithCustomToken } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      getDocs,
+      onSnapshot,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    /* ======================================================================
+       1. CONFIGURATION CONSTANTS
+       ====================================================================== */
+    const UNLOCK_TIMESTAMP = Date.UTC(2026, 11, 18, 20, 0, 0); // Dec 19, 2026 12:00 AM AZT (UTC+4)
+    const EARLY_OPEN_PASSWORD = 'Shubh#1912';
+    const STORAGE_KEY = 'rukh_birthday_wishes_local';
+    const EARLY_SESSION_KEY = 'rukh_early_unlocked';
+    const IS_MOBILE = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || window.innerWidth <= 768;
+    const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const LOCKED_TOASTS = [
+      'Patience, Rukh ♡ It opens at 12:00 AM in Azerbaijan!',
+      "Not yet, baddie ♡ Ask Shubh about the password if you can't wait!",
+      'Shh… something special is waiting inside for you ♡'
+    ];
+    let lockedToastIndex = 0;
+
+    /* DOM References */
+    const scrollRunway = document.getElementById('scrollRunway');
+    const cameraStage = document.getElementById('cameraStage');
+    const heroCopy = document.getElementById('heroCopy');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroSubtitle = document.getElementById('heroSubtitle');
+    const envelopeRig = document.getElementById('envelopeRig');
+    const flapWrap = document.getElementById('flapWrap');
+    const waxSeal = document.getElementById('waxSeal');
+    const letterSlotMask = document.getElementById('letterSlotMask');
+    const letterReaderOverlay = document.getElementById('letterReaderOverlay');
+    const tapOpenCue = document.getElementById('tapOpenCue');
+
+    const daysTile = document.getElementById('daysTile');
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMinutes = document.getElementById('cdMinutes');
+    const cdSeconds = document.getElementById('cdSeconds');
+    const bakuClockText = document.getElementById('bakuClockText');
+
+    const earlyOpenForm = document.getElementById('earlyOpenForm');
+    const earlyInputGroup = document.getElementById('earlyInputGroup');
+    const earlyPasswordInput = document.getElementById('earlyPasswordInput');
+    const eyeToggleBtn = document.getElementById('eyeToggleBtn');
+    const eyeOpenIcon = document.getElementById('eyeOpenIcon');
+    const eyeOffIcon = document.getElementById('eyeOffIcon');
+    const earlyError = document.getElementById('earlyError');
+    const earlySubmitBtn = document.getElementById('earlySubmitBtn');
+    const earlySubmitLabel = document.getElementById('earlySubmitLabel');
+
+    const progressFill = document.getElementById('progressFill');
+    const progressPct = document.getElementById('progressPct');
+    const toggleLetterBtn = document.getElementById('toggleLetterBtn');
+    const keepsakeSection = document.getElementById('keepsakeSection');
+    const celebrateBtn = document.getElementById('celebrateBtn');
+    const backToLetterBtn = document.getElementById('backToLetterBtn');
+
+    const orb1 = document.getElementById('orb1');
+    const orb2 = document.getElementById('orb2');
+    const orb3 = document.getElementById('orb3');
+
+    const openInboxBtn = document.getElementById('openInboxBtn');
+    const footerCountBadge = document.getElementById('footerCountBadge');
+    const inboxOverlay = document.getElementById('inboxOverlay');
+    const closeInboxBtn = document.getElementById('closeInboxBtn');
+    const refreshInboxBtn = document.getElementById('refreshInboxBtn');
+    const copyInviteBtn = document.getElementById('copyInviteBtn');
+    const inboxList = document.getElementById('inboxList');
+    const syncDot = document.getElementById('syncDot');
+    const syncText = document.getElementById('syncText');
+    const wishCountPill = document.getElementById('wishCountPill');
+
+    const particleCanvas = document.getElementById('particleCanvas');
+    const ctx = particleCanvas.getContext('2d');
+    const neuToast = document.getElementById('neuToast');
+    const toastBody = document.getElementById('toastBody');
+
+    /* State */
+    let isEarlyUnlocked = false;
+    try {
+      isEarlyUnlocked = window.sessionStorage.getItem(EARLY_SESSION_KEY) === '1';
+    } catch (e) {
+      isEarlyUnlocked = false;
+    }
+
+    let isUnlocked = false;
+    let letterMounted = false;
+    let letterSlotCard = null;
+    let letterCard = null;
+    let targetProgress = 0;
+    let smoothProgress = 0;
+    let lastSecondTick = -1;
+    let toastTimer = null;
+    let particles = [];
+    let animRunning = false;
+    let failedAttempts = 0;
+    let cooldownInterval = null;
+
+    const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+    const remap = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+    const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const pad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+
+    const bakuFormatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Baku',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+
+    const bakuFullFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Baku',
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    });
+
+    function showToast(message) {
+      toastBody.textContent = message;
+      neuToast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        neuToast.classList.remove('show');
+      }, 3600);
+    }
+
+    function copyTextSafe(text) {
+      const helper = document.createElement('textarea');
+      helper.value = text;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.left = '-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        return true;
+      } catch (e) {
+        return false;
+      } finally {
+        document.body.removeChild(helper);
+      }
+    }
+
+    function getCleanInviteUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('inbox');
+      url.searchParams.delete('shubh');
+      if (url.hash.toLowerCase() === '#shubh') {
+        url.hash = '';
+      }
+      return url.toString();
+    }
+
+    /* ======================================================================
+       2. PARTICLE CELEBRATION SYSTEM (HEARTS, ROSE PETALS & BOKEH PEARLS)
+       ====================================================================== */
+    function resizeCanvas() {
+      particleCanvas.width = window.innerWidth;
+      particleCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchParticles(count = 48, originYRatio = 0.54) {
+      if (REDUCED_MOTION) return;
+      resizeCanvas();
+      const palette = ['#c95d82', '#e484a5', '#f3b6cb', '#b96b86', '#ffffff'];
+      const shapes = ['heart', 'petal', 'dot'];
+      const ox = window.innerWidth / 2;
+      const oy = window.innerHeight * originYRatio;
+
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.6 + Math.random() * (count <= 12 ? 3.2 : 6.0);
+        particles.push({
+          x: ox + (Math.random() - 0.5) * (count <= 12 ? 40 : 120),
+          y: oy + (Math.random() - 0.5) * 40,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (count <= 12 ? 1.8 : 3.4),
+          size: 5 + Math.random() * 7,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          alpha: 1,
+          decay: 0.011 + Math.random() * 0.01,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.1
+        });
+      }
+
+      if (!animRunning) {
+        animRunning = true;
+        window.requestAnimationFrame(drawParticles);
+      }
+    }
+
+    function drawHeart(c, s) {
+      const k = s * 0.54;
+      c.beginPath();
+      c.moveTo(0, k * 0.45);
+      c.bezierCurveTo(-k * 1.4, -k * 0.5, -k * 0.6, -k * 1.4, 0, -k * 0.55);
+      c.bezierCurveTo(k * 0.6, -k * 1.4, k * 1.4, -k * 0.5, 0, k * 0.45);
+      c.closePath();
+      c.fill();
+    }
+
+    function drawPetal(c, s) {
+      const k = s * 0.52;
+      c.beginPath();
+      c.moveTo(0, -k * 1.2);
+      c.bezierCurveTo(k * 1.0, -k * 0.4, k * 0.85, k * 0.9, 0, k * 1.15);
+      c.bezierCurveTo(-k * 0.85, k * 0.9, -k * 1.0, -k * 0.4, 0, -k * 1.2);
+      c.closePath();
+      c.fill();
+    }
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const pt = particles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+        pt.vy += 0.085;
+        pt.vx *= 0.988;
+        pt.rot += pt.vrot;
+        pt.alpha -= pt.decay;
+
+        if (pt.alpha <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = pt.alpha;
+        ctx.translate(pt.x, pt.y);
+        ctx.rotate(pt.rot);
+        ctx.fillStyle = pt.color;
+        if (pt.shape === 'heart') {
+          drawHeart(ctx, pt.size);
+        } else if (pt.shape === 'petal') {
+          drawPetal(ctx, pt.size);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, pt.size * 0.38, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      if (particles.length > 0) {
+        window.requestAnimationFrame(drawParticles);
+      } else {
+        animRunning = false;
+        ctx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+      }
+    }
+
+    /* ======================================================================
+       3. DYNAMIC LETTER INJECTION (ZERO SPOILERS WHILE LOCKED)
+       ====================================================================== */
+    function mountLetterContent() {
+      if (letterMounted) return;
+      letterMounted = true;
+
+      letterSlotMask.innerHTML = `
+        <div class="letter-slot-card" id="letterSlotCard" aria-hidden="true">
+          <div class="slot-preview-eyebrow">
+            <span>HAPPY BIRTHDAY · DECEMBER 19</span>
+            <span>R</span>
+          </div>
+          <div class="slot-preview-salutation">Dear Rukh,</div>
+          <p class="slot-preview-lines">
+            Happy Birthday to the most wonderful person I could have ever crossed paths with across the miles...
+          </p>
+        </div>
+      `;
+      letterSlotCard = document.getElementById('letterSlotCard');
+
+      letterReaderOverlay.innerHTML = `
+        <article class="letter-card" id="letterCard">
+          <div class="letter-top-row">
+            <span class="letter-eyebrow">HAPPY BIRTHDAY · DECEMBER 19</span>
+            <div class="mini-heart-badge" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6.5 5c2.1 0 3.7 1.1 5.5 3.1C13.8 6.1 15.4 5 17.5 5c4 0 6 4 4 7.5C19 16.5 12 21 12 21z"></path>
+              </svg>
+            </div>
+          </div>
+
+          <h2 class="letter-salutation">Dear Rukh,</h2>
+
+          <div class="letter-body">
+            <p>
+              Happy Birthday to the best person I could have ever accidentally crossed paths with. It honestly still amazes me how two people who met online—you all the way in Azerbaijan and me far away—ended up feeling closer than almost anyone around me.
+            </p>
+            <p>
+              Even though we didn't meet long ago, you became my safe place so effortlessly. You're always the one who comforts me on hard days, listens without judging, and makes everything feel lighter. I love you so much that I genuinely can't imagine living without you in my life anymore.
+            </p>
+            <p>
+              And okay, I have to tease you a little: you walk around proudly calling yourself a "baddie" (and honestly, you're the biggest baddie in Azerbaijan), yet secretly you have the softest heart that somehow still gets soft enough to call me a "cutie" every time. Nobody else gets to keep me comforted, laughing, and completely smiling at my phone like that.
+            </p>
+            <p>
+              Today is completely about you, December 19 belongs to you. I hope your new year is filled with peace, the loudest laughs, warmth, zero stress, and every single thing your heart deserves. Even from miles away, I'm celebrating you as hard as I possibly can.
+            </p>
+            <p>
+              Happy Birthday, Ruhma. Here's to late-night talks, endless comfort, more chaotic jokes, and the day the distance finally shrinks.
+            </p>
+          </div>
+
+          <div class="letter-footer">
+            <span class="letter-closing">Always yours,</span>
+            <span class="letter-signature">Shubh</span>
+          </div>
+
+          <div class="wish-divider" aria-hidden="true">
+            <span class="wish-divider-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21s-7-4.5-9.5-8.5C.5 9 2.5 5 6.5 5c2.1 0 3.7 1.1 5.5 3.1C13.8 6.1 15.4 5 17.5 5c4 0 6 4 4 7.5C19 16.5 12 21 12 21z"></path>
+              </svg>
+            </span>
+          </div>
+
+          <section class="wish-section" id="wishSection" aria-labelledby="wishHeading">
+            <h3 class="wish-heading" id="wishHeading">Make a Birthday Wish</h3>
+            <p class="wish-prompt">
+              Close your eyes, make a wish for your new year, and leave it here so I can read it.
+            </p>
+
+            <form id="wishForm" novalidate>
+              <div class="wish-input-wrap">
+                <textarea
+                  id="wishTextarea"
+                  class="wish-textarea"
+                  maxlength="500"
+                  rows="3"
+                  placeholder="Type your birthday wish here..."
+                  aria-label="Your birthday wish"
+                ></textarea>
+                <span class="wish-counter" id="wishCounter">0/500</span>
+              </div>
+
+              <p class="wish-error" id="wishError" role="alert"></p>
+
+              <button type="submit" class="primary-rose-btn" id="wishSubmitBtn">
+                <span id="wishSubmitText">Send My Wish to Shubh ♡</span>
+              </button>
+            </form>
+
+            <div class="wish-confirm" id="wishConfirm" aria-live="polite">
+              <p class="wish-confirm-title">Your wish is safely with Shubh ♡</p>
+              <p class="wish-confirm-quote" id="wishConfirmQuote"></p>
+              <button type="button" class="wish-reset-btn" id="wishResetBtn">Write another wish</button>
+            </div>
+          </section>
+
+          <div class="card-nav-row">
+            <button type="button" class="card-nav-pill neu-btn" id="closeLetterInlineBtn">Close Letter</button>
+            <button type="button" class="card-nav-pill primary neu-btn" id="continueKeepsakesBtn">Continue to Keepsakes ↓</button>
+          </div>
+        </article>
+      `;
+
+      letterCard = document.getElementById('letterCard');
+      wireLetterEvents();
+    }
+
+    function wireLetterEvents() {
+      const wishForm = document.getElementById('wishForm');
+      const wishTextarea = document.getElementById('wishTextarea');
+      const wishCounter = document.getElementById('wishCounter');
+      const wishError = document.getElementById('wishError');
+      const wishSubmitBtn = document.getElementById('wishSubmitBtn');
+      const wishSubmitText = document.getElementById('wishSubmitText');
+      const wishConfirm = document.getElementById('wishConfirm');
+      const wishConfirmQuote = document.getElementById('wishConfirmQuote');
+      const wishResetBtn = document.getElementById('wishResetBtn');
+      const closeLetterInlineBtn = document.getElementById('closeLetterInlineBtn');
+      const continueKeepsakesBtn = document.getElementById('continueKeepsakesBtn');
+
+      ['click', 'mousedown', 'touchstart', 'wheel'].forEach((evt) => {
+        letterCard.addEventListener(evt, (e) => e.stopPropagation(), { passive: true });
+      });
+
+      closeLetterInlineBtn.addEventListener('click', () => scrollToEnvelopeState(false));
+      continueKeepsakesBtn.addEventListener('click', () => {
+        keepsakeSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+
+      function keepWishFieldVisible() {
+        if (document.activeElement === wishTextarea) {
+          setTimeout(() => {
+            wishTextarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 200);
+        }
+      }
+
+      wishTextarea.addEventListener('focus', keepWishFieldVisible);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', keepWishFieldVisible);
+      }
+
+      wishTextarea.addEventListener('input', () => {
+        const len = wishTextarea.value.length;
+        wishCounter.textContent = `${len}/500`;
+        wishCounter.classList.toggle('visible', len > 0);
+        if (wishError.classList.contains('visible')) {
+          wishError.classList.remove('visible');
+          wishError.textContent = '';
+        }
+      });
+
+      wishForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = wishTextarea.value.trim();
+        if (!message) {
+          wishError.textContent = 'Please write your birthday wish first ♡';
+          wishError.classList.add('visible');
+          wishTextarea.focus();
+          return;
+        }
+
+        wishError.classList.remove('visible');
+        wishSubmitBtn.disabled = true;
+        wishSubmitText.innerHTML = '<span class="spinner"></span><span>Sending to Shubh...</span>';
+
+        const nowIso = new Date().toISOString();
+        const timezoneNote = `AZT: ${bakuFullFormatter.format(new Date())}`;
+        const localEntry = { id: `local-${Date.now()}`, message, createdAt: nowIso, timezoneNote };
+
+        const updatedLocal = [localEntry, ...readLocalWishes()];
+        writeLocalWishes(updatedLocal);
+
+        if (cloudConnected && colRef) {
+          try {
+            await addDoc(colRef, {
+              message,
+              createdAt: serverTimestamp(),
+              timezoneNote
+            });
+          } catch (err) {
+            renderInbox(updatedLocal);
+          }
+        } else {
+          renderInbox(updatedLocal);
+        }
+
+        wishTextarea.value = '';
+        wishCounter.textContent = '0/500';
+        wishCounter.classList.remove('visible');
+        wishConfirmQuote.textContent = `"${message}"`;
+        wishForm.style.display = 'none';
+        wishConfirm.classList.add('visible');
+        wishSubmitBtn.disabled = false;
+        wishSubmitText.textContent = 'Send My Wish to Shubh ♡';
+
+        launchParticles(IS_MOBILE ? 44 : 60, 0.54);
+        showToast('Your wish is safely with Shubh! ♡');
+      });
+
+      wishResetBtn.addEventListener('click', () => {
+        wishConfirm.classList.remove('visible');
+        wishForm.style.display = 'block';
+        wishTextarea.focus();
+      });
+    }
+
+    /* ======================================================================
+       4. LOCK / UNLOCK STATE + EARLY-OPEN PASSWORD GATE
+       ====================================================================== */
+    function setUnlockedState(unlocked, toastMsg = null) {
+      isUnlocked = unlocked;
+      document.body.classList.toggle('is-unlocked', unlocked);
+
+      if (unlocked) {
+        heroTitle.textContent = 'A Letter Across the Miles';
+        heroSubtitle.innerHTML = '<span>Scroll gently to open</span><span class="hero-dot" aria-hidden="true"></span><span>December 19</span>';
+        mountLetterContent();
+        if (toastMsg) {
+          launchParticles(IS_MOBILE ? 52 : 76, 0.45);
+          showToast(toastMsg);
+        }
+      }
+    }
+
+    function updateCountdownTick(allowNaturalCelebrate = false) {
+      const now = Date.now();
+      const remaining = UNLOCK_TIMESTAMP - now;
+      const currentSec = Math.floor(now / 1000);
+
+      if (currentSec !== lastSecondTick) {
+        lastSecondTick = currentSec;
+        bakuClockText.textContent = bakuFormatter.format(new Date(now));
+
+        if (remaining > 0) {
+          const totalSec = Math.floor(remaining / 1000);
+          const days = Math.floor(totalSec / 86400);
+          const hours = Math.floor((totalSec % 86400) / 3600);
+          const minutes = Math.floor((totalSec % 3600) / 60);
+          const seconds = totalSec % 60;
+
+          daysTile.classList.toggle('is-hidden', days <= 0);
+          cdDays.textContent = pad2(days);
+          cdHours.textContent = pad2(hours);
+          cdMinutes.textContent = pad2(minutes);
+          cdSeconds.textContent = pad2(seconds);
+        }
+      }
+
+      if (!isUnlocked && (isEarlyUnlocked || remaining <= 0)) {
+        if (remaining <= 0 && allowNaturalCelebrate && !isEarlyUnlocked) {
+          setUnlockedState(true, "It's midnight in Azerbaijan ♡ Happy Birthday, Rukh!");
+        } else {
+          setUnlockedState(true, null);
+        }
+      }
+    }
+
+    function triggerLockedFeedback() {
+      envelopeRig.classList.remove('is-wiggling');
+      void envelopeRig.offsetWidth;
+      envelopeRig.classList.add('is-wiggling');
+      launchParticles(8, 0.42);
+      showToast(LOCKED_TOASTS[lockedToastIndex % LOCKED_TOASTS.length]);
+      lockedToastIndex++;
+    }
+
+    /* Show/hide password toggle */
+    eyeToggleBtn.addEventListener('click', () => {
+      const isHidden = earlyPasswordInput.type === 'password';
+      earlyPasswordInput.type = isHidden ? 'text' : 'password';
+      eyeOpenIcon.style.display = isHidden ? 'none' : 'block';
+      eyeOffIcon.style.display = isHidden ? 'block' : 'none';
+      eyeToggleBtn.setAttribute('aria-pressed', String(isHidden));
+      eyeToggleBtn.setAttribute('aria-label', isHidden ? 'Hide password' : 'Show password');
+    });
+
+    earlyPasswordInput.addEventListener('focus', () => {
+      setTimeout(() => {
+        earlyPasswordInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 220);
+    });
+
+    earlyPasswordInput.addEventListener('input', () => {
+      if (earlyError.classList.contains('visible') && !cooldownInterval) {
+        earlyError.classList.remove('visible');
+        earlyError.textContent = '';
+      }
+    });
+
+    function startPasswordCooldown() {
+      let secondsLeft = 15;
+      earlySubmitBtn.disabled = true;
+      earlyPasswordInput.disabled = true;
+      earlyError.classList.add('visible');
+      earlyError.textContent = `Too many guesses — ask Shubh! Try again in ${secondsLeft}s`;
+      earlySubmitLabel.textContent = `Wait ${secondsLeft}s...`;
+
+      clearInterval(cooldownInterval);
+      cooldownInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          clearInterval(cooldownInterval);
+          cooldownInterval = null;
+          failedAttempts = 0;
+          earlySubmitBtn.disabled = false;
+          earlyPasswordInput.disabled = false;
+          earlySubmitLabel.textContent = 'Try Opening Early ♡';
+          earlyError.classList.remove('visible');
+          earlyError.textContent = '';
+          earlyPasswordInput.focus();
+        } else {
+          earlyError.textContent = `Too many guesses — ask Shubh! Try again in ${secondsLeft}s`;
+          earlySubmitLabel.textContent = `Wait ${secondsLeft}s...`;
+        }
+      }, 1000);
+    }
+
+    earlyOpenForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (cooldownInterval) return;
+
+      const entered = earlyPasswordInput.value;
+      if (entered === EARLY_OPEN_PASSWORD) {
+        isEarlyUnlocked = true;
+        try {
+          window.sessionStorage.setItem(EARLY_SESSION_KEY, '1');
+        } catch (err) {
+          /* ignore */
+        }
+        earlyPasswordInput.value = '';
+        earlyError.classList.remove('visible');
+        setUnlockedState(true, 'Secret unlocked ♡ Happy early birthday, Rukh!');
+        return;
+      }
+
+      failedAttempts++;
+      earlyInputGroup.classList.remove('is-shaking');
+      void earlyInputGroup.offsetWidth;
+      earlyInputGroup.classList.add('is-shaking');
+
+      if (failedAttempts >= 5) {
+        startPasswordCooldown();
+      } else {
+        earlyError.textContent = 'Nope! Ask Shubh about the password! I DONT KNOW!';
+        earlyError.classList.add('visible');
+      }
+    });
+
+    /* ======================================================================
+       5. CAMERA PINNING & 4-STAGE ZERO-PEEK ENVELOPE CHOREOGRAPHY
+       ====================================================================== */
+    function updatePinningAndProgress() {
+      const sy = window.scrollY || 0;
+      orb1.style.transform = `translate3d(0, ${(sy * 0.06).toFixed(1)}px, 0)`;
+      orb2.style.transform = `translate3d(0, ${(sy * -0.05).toFixed(1)}px, 0)`;
+      orb3.style.transform = `translate3d(0, ${(sy * 0.04).toFixed(1)}px, 0)`;
+
+      if (!isUnlocked) return;
+
+      const rect = scrollRunway.getBoundingClientRect();
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+      const maxScroll = Math.max(scrollRunway.offsetHeight - viewportH, 1);
+
+      if (rect.top > 0) {
+        cameraStage.classList.remove('is-pinned', 'is-bottom');
+        targetProgress = 0;
+      } else if (rect.bottom < viewportH) {
+        cameraStage.classList.remove('is-pinned');
+        cameraStage.classList.add('is-bottom');
+        targetProgress = 1;
+      } else {
+        cameraStage.classList.add('is-pinned');
+        cameraStage.classList.remove('is-bottom');
+        targetProgress = clamp(-rect.top / maxScroll, 0, 1);
+      }
+    }
+
+    function applyAnimation(p) {
+      if (!isUnlocked) return;
+
+      const pct = Math.round(p * 100);
+      progressFill.style.width = `${pct}%`;
+      progressPct.textContent = `${pct}%`;
+      toggleLetterBtn.textContent = p > 0.65 ? 'Close' : 'Open';
+
+      /* Stage 1 (0.00–0.18): Hero title, tap cue & wax seal fade/lift away */
+      const s1 = easeOutCubic(remap(p, 0, 0.18));
+      heroCopy.style.opacity = (1 - s1).toFixed(3);
+      heroCopy.style.transform = `translate3d(0, ${(-s1 * 40).toFixed(1)}px, 0)`;
+
+      waxSeal.style.opacity = (1 - s1).toFixed(3);
+      waxSeal.style.transform = `translate(-50%, calc(-50% - ${(s1 * 20).toFixed(1)}px)) scale(${(1 - s1 * 0.18).toFixed(3)})`;
+
+      const cueOpacity = 1 - easeOutCubic(remap(p, 0, 0.12));
+      tapOpenCue.style.opacity = cueOpacity.toFixed(3);
+      tapOpenCue.style.transform = `translate3d(0, ${((1 - cueOpacity) * 16).toFixed(1)}px, 0)`;
+      tapOpenCue.style.pointerEvents = cueOpacity > 0.2 ? 'auto' : 'none';
+
+      /* Stage 2 (0.14–0.38): 3D Top flap rotates 180deg with z-index flip at 90deg */
+      const s2 = easeInOutCubic(remap(p, 0.14, 0.38));
+      const flapDeg = s2 * 180;
+      flapWrap.style.transform = `rotateX(${flapDeg.toFixed(2)}deg)`;
+      flapWrap.style.zIndex = flapDeg > 90 ? '2' : '6';
+
+      /* Stage 3 (0.36–0.72): Letter slides out from clipped slot */
+      const s3 = easeInOutCubic(remap(p, 0.36, 0.72));
+      /* Stage 4 (0.72–1.00): Letter elevates above envelope */
+      const s4 = easeInOutCubic(remap(p, 0.72, 1));
+
+      if (letterSlotCard) {
+        if (p < 0.36 || flapDeg < 160) {
+          letterSlotCard.style.opacity = '0';
+          letterSlotCard.style.visibility = 'hidden';
+          letterSlotCard.style.transform = 'translateY(120%)';
+        } else {
+          letterSlotCard.style.visibility = 'visible';
+          const slideY = 120 - s3 * 170;
+          const slotOpacity = clamp(remap(p, 0.36, 0.44), 0, 1) * (1 - s4);
+          letterSlotCard.style.opacity = slotOpacity.toFixed(3);
+          letterSlotCard.style.transform = `translateY(${slideY.toFixed(1)}%)`;
+        }
+      }
+
+      const dropPx = s3 * (IS_MOBILE ? 80 : 112) + s4 * 24;
+      const rigScale = 1 - s4 * 0.08;
+      const rigOpacity = 1 - s4 * 0.55;
+      envelopeRig.style.transform = `translate3d(0, ${dropPx.toFixed(1)}px, 0) scale(${rigScale.toFixed(3)})`;
+      envelopeRig.style.opacity = rigOpacity.toFixed(3);
+
+      if (letterCard) {
+        const rect = scrollRunway.getBoundingClientRect();
+        const viewportH = window.innerHeight || document.documentElement.clientHeight;
+        const runwayInView = rect.bottom >= viewportH * 0.46;
+
+        if (s4 > 0.02 && runwayInView) {
+          const readerOpacity = easeOutCubic(remap(p, 0.72, 0.92));
+          const readerScale = 0.94 + readerOpacity * 0.06;
+          const readerY = (1 - readerOpacity) * 30;
+          letterReaderOverlay.style.visibility = 'visible';
+          letterReaderOverlay.style.opacity = readerOpacity.toFixed(3);
+          letterReaderOverlay.setAttribute('aria-hidden', 'false');
+          letterCard.style.transform = `translate3d(0, ${readerY.toFixed(1)}px, 0) scale(${readerScale.toFixed(3)})`;
+          letterReaderOverlay.classList.toggle('is-interactive', readerOpacity > 0.35);
+        } else {
+          letterReaderOverlay.style.opacity = '0';
+          letterReaderOverlay.style.visibility = 'hidden';
+          letterReaderOverlay.classList.remove('is-interactive');
+          letterReaderOverlay.setAttribute('aria-hidden', 'true');
+        }
+      }
+    }
+
+    function animateLoop() {
+      updatePinningAndProgress();
+      if (isUnlocked) {
+        smoothProgress += (targetProgress - smoothProgress) * 0.12;
+        if (Math.abs(targetProgress - smoothProgress) < 0.0005) {
+          smoothProgress = targetProgress;
+        }
+        applyAnimation(smoothProgress);
+      }
+      window.requestAnimationFrame(animateLoop);
+    }
+
+    function scrollToEnvelopeState(open) {
+      if (!isUnlocked) {
+        triggerLockedFeedback();
+        return;
+      }
+      const top = scrollRunway.offsetTop;
+      const viewportH = window.innerHeight || document.documentElement.clientHeight;
+      const maxScroll = Math.max(scrollRunway.offsetHeight - viewportH, 1);
+      window.scrollTo({
+        top: open ? top + maxScroll * 0.98 : top,
+        behavior: 'smooth'
+      });
+    }
+
+    /* Interactive Triggers */
+    envelopeRig.addEventListener('click', () => {
+      if (!isUnlocked) {
+        triggerLockedFeedback();
+      } else if (smoothProgress < 0.62) {
+        scrollToEnvelopeState(true);
+      }
+    });
+
+    envelopeRig.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (!isUnlocked) triggerLockedFeedback();
+        else scrollToEnvelopeState(smoothProgress <= 0.62);
+      }
+    });
+
+    toggleLetterBtn.addEventListener('click', () => scrollToEnvelopeState(smoothProgress <= 0.65));
+    tapOpenCue.addEventListener('click', () => scrollToEnvelopeState(true));
+    backToLetterBtn.addEventListener('click', () => scrollToEnvelopeState(true));
+
+    celebrateBtn.addEventListener('click', () => {
+      launchParticles(IS_MOBILE ? 48 : 68, 0.56);
+      showToast('Sending more birthday love to Azerbaijan! ♡');
+    });
+
+    /* ======================================================================
+       6. WISH STORAGE (FIREBASE FIRESTORE + LOCALSTORAGE FALLBACK)
+       ====================================================================== */
+    let cloudConnected = false;
+    let colRef = null;
+    let db = null;
+    let currentWishes = readLocalWishes();
+    let confirmDeleteId = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function readLocalWishes() {
+      try {
+        const raw = window.localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function writeLocalWishes(list) {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        return;
+      }
+    }
+
+    function getTimestampMs(item) {
+      if (item.createdAt && typeof item.createdAt.toMillis === 'function') {
+        return item.createdAt.toMillis();
+      }
+      if (typeof item.createdAt === 'string') {
+        const t = Date.parse(item.createdAt);
+        if (!Number.isNaN(t)) return t;
+      }
+      return 0;
+    }
+
+    function formatBothTimes(item) {
+      const ms = getTimestampMs(item);
+      if (!ms) return item.timezoneNote || 'Just now';
+      const d = new Date(ms);
+      try {
+        const localStr = d.toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+        const aztStr = bakuFullFormatter.format(d);
+        return `Local: ${localStr} · AZT: ${aztStr}`;
+      } catch (e) {
+        return 'Dec 19, 2026';
+      }
+    }
+
+    function setSyncBadge(isCloud) {
+      cloudConnected = isCloud;
+      syncDot.classList.toggle('cloud', isCloud);
+      syncText.textContent = isCloud ? 'Cloud Sync' : 'Saved Locally';
+    }
+
+    function renderInbox(list) {
+      const sorted = list.slice().sort((a, b) => getTimestampMs(b) - getTimestampMs(a));
+      currentWishes = sorted;
+
+      const count = sorted.length;
+      wishCountPill.textContent = count === 1 ? '1 wish' : `${count} wishes`;
+      footerCountBadge.textContent = String(count);
+      footerCountBadge.classList.toggle('visible', count > 0);
+
+      if (count === 0) {
+        inboxList.innerHTML = "<div class=\"inbox-empty\">No wishes yet — waiting for Rukh's birthday wish ♡</div>";
+        return;
+      }
+
+      inboxList.innerHTML = sorted
+        .map((item) => {
+          const isConfirm = confirmDeleteId === item.id;
+          const textVal = item.message || item.text || '';
+          return `
+            <div class="wish-item" data-id="${escapeHtml(item.id)}">
+              <p class="wish-item-text">${escapeHtml(textVal)}</p>
+              <div class="wish-item-times">${escapeHtml(formatBothTimes(item))}</div>
+              <div class="wish-item-btns">
+                <button type="button" class="mini-pill-btn js-copy" data-id="${escapeHtml(item.id)}">Copy Wish</button>
+                <button type="button" class="mini-pill-btn ${isConfirm ? 'danger-confirm' : 'danger'} js-delete" data-id="${escapeHtml(item.id)}">${isConfirm ? 'Confirm Remove' : 'Remove'}</button>
+                ${isConfirm ? '<button type="button" class="mini-pill-btn js-cancel">Cancel</button>' : ''}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openInbox() {
+      confirmDeleteId = null;
+      inboxOverlay.classList.add('open');
+      if (!cloudConnected) renderInbox(readLocalWishes());
+    }
+
+    function closeInbox() {
+      confirmDeleteId = null;
+      inboxOverlay.classList.remove('open');
+    }
+
+    openInboxBtn.addEventListener('click', openInbox);
+    closeInboxBtn.addEventListener('click', closeInbox);
+    inboxOverlay.addEventListener('click', (e) => {
+      if (e.target === inboxOverlay) closeInbox();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && inboxOverlay.classList.contains('open')) closeInbox();
+    });
+
+    copyInviteBtn.addEventListener('click', () => {
+      const link = getCleanInviteUrl();
+      if (copyTextSafe(link)) {
+        showToast('Clean link copied for Rukh ♡');
+      } else {
+        showToast('Ready to share from your address bar ♡');
+      }
+    });
+
+    refreshInboxBtn.addEventListener('click', async () => {
+      if (cloudConnected && colRef) {
+        try {
+          const snap = await getDocs(colRef);
+          const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderInbox(items);
+          showToast('Wish Box refreshed ♡');
+          return;
+        } catch (err) {
+          /* fall through */
+        }
+      }
+      renderInbox(readLocalWishes());
+      showToast('Wish Box refreshed ♡');
+    });
+
+    inboxList.addEventListener('click', async (e) => {
+      const copyBtn = e.target.closest('.js-copy');
+      if (copyBtn) {
+        const id = copyBtn.getAttribute('data-id');
+        const found = currentWishes.find((w) => w.id === id);
+        if (found) {
+          copyTextSafe(found.message || found.text || '');
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Wish'; }, 1500);
+        }
+        return;
+      }
+
+      const cancelBtn = e.target.closest('.js-cancel');
+      if (cancelBtn) {
+        confirmDeleteId = null;
+        renderInbox(currentWishes);
+        return;
+      }
+
+      const delBtn = e.target.closest('.js-delete');
+      if (delBtn) {
+        const id = delBtn.getAttribute('data-id');
+        if (confirmDeleteId !== id) {
+          confirmDeleteId = id;
+          renderInbox(currentWishes);
+          return;
+        }
+
+        confirmDeleteId = null;
+        if (cloudConnected && db && !id.startsWith('local-')) {
+          try {
+            const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'default-app-id';
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'birthday_wishes', id));
+            showToast('Wish removed');
+          } catch (err) {
+            showToast('Could not remove wish right now');
+          }
+        } else {
+          const filtered = readLocalWishes().filter((w) => w.id !== id);
+          writeLocalWishes(filtered);
+          renderInbox(filtered);
+          showToast('Wish removed');
+        }
+      }
+    });
+
+    /* Auto-open Shubh's Wish Box on ?inbox, ?shubh, or #shubh */
+    const qs = window.location.search.toLowerCase();
+    const hash = window.location.hash.toLowerCase();
+    if (qs.includes('inbox') || qs.includes('shubh') || hash === '#shubh') {
+      openInbox();
+    }
+
+    /* Safe Firebase Firestore Initialization */
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          setSyncBadge(false);
+          return;
+        }
+        const config = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+        if (!config || !config.projectId) {
+          setSyncBadge(false);
+          return;
+        }
+
+        const appId = typeof __app_id !== 'undefined' && __app_id ? __app_id : 'default-app-id';
+        const app = initializeApp(config);
+        db = getFirestore(app);
+        const auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        if (!auth.currentUser) {
+          setSyncBadge(false);
+          return;
+        }
+
+        colRef = collection(db, 'artifacts', appId, 'public', 'data', 'birthday_wishes');
+        setSyncBadge(true);
+
+        onSnapshot(
+          colRef,
+          (snap) => {
+            const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderInbox(items);
+          },
+          () => {
+            setSyncBadge(false);
+            renderInbox(readLocalWishes());
+          }
+        );
+      } catch (err) {
+        setSyncBadge(false);
+      }
+    }
+
+    /* Initial Boot */
+    renderInbox(currentWishes);
+    initCloudSync();
+    updateCountdownTick(false);
+    setInterval(() => updateCountdownTick(true), 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) updateCountdownTick(true);
+    });
+    window.addEventListener('focus', () => updateCountdownTick(true));
+    window.requestAnimationFrame(animateLoop);
+  </script>
+</body>
+</html>
